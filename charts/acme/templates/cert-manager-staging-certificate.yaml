@@ -17,5 +17,8 @@ spec:
   dnsNames:
   - "*.{{ .Values.jxRequirements.ingress.domain }}"
   - "{{ .Values.jxRequirements.ingress.domain }}"
+  privateKey:
+    algorithm: {{ default "RSA" (((.Values.certificate).privateKey).algorithm) }}
+    size: {{ default 3072 (((.Values.certificate).privateKey).size) }}
 {{- end }}
 {{- end }}
