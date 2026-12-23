@@ -13,15 +13,15 @@ jxRequirements:
       production: true
       secretName: ""
   extraDomains: []
-
 secretName: ""
-
 certificate:
   enabled: true
   privateKey:
     algorithm: RSA
     size: 3072
-
 issuer:
   enabled: true
   cluster: true
+image:
+  repository: playgroundcluster.azurecr.io/spring-financial-group/acme-dev
+  tag: 0.0.6
