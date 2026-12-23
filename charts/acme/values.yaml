@@ -19,3 +19,8 @@ issuer:
   enabled: false
   cluster: false
   preferredChain: "ISRG Root X1"
+
+certificate:
+  privateKey:
+    algorithm: RSA
+    size: 3072
