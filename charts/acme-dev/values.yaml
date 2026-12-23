@@ -25,4 +25,3 @@ certificate:
 issuer:
   enabled: true
   cluster: true
-  preferredChain: "ISRG Root X1"
