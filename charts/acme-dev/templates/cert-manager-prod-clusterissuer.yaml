@@ -15,9 +15,15 @@ spec:
     preferredChain: "{{ .Values.issuer.preferredChain }}"
     solvers:
     - selector:
-        dnsNames:
-        - "*.{{ .Values.jxRequirements.ingress.domain }}"
+        dnsZones:
         - "{{ .Values.jxRequirements.ingress.domain }}"
+        {{- if hasKey .Values.jxRequirements "extraDomains" }}
+        {{- range $key, $val := .Values.jxRequirements.extraDomains }}
+        {{- if $val.tls.enabled}}
+        - "{{ $val.domain }}"
+        {{- end }}
+        {{- end }}
+        {{- end }}
       # ACME DNS-01 provider configurations
       dns01:
 {{- if eq .Values.jxRequirements.cluster.provider "gke" }}
