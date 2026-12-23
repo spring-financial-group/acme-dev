@@ -1,3 +1,4 @@
+{{- if .Values.certificate.enabled }}
 {{- if .Values.jxRequirements.ingress.domain }}
 {{- if .Values.jxRequirements.ingress.tls.production }}
 apiVersion: cert-manager.io/v1
@@ -20,5 +21,6 @@ spec:
   privateKey:
     algorithm: {{ default "RSA" (((.Values.certificate).privateKey).algorithm) }}
     size: {{ default 3072 (((.Values.certificate).privateKey).size) }}
+{{- end }}
 {{- end }}
 {{- end }}
