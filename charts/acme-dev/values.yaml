@@ -12,15 +12,15 @@ jxRequirements:
       enabled: true
       production: true
       secretName: ""
-
 secretName: ""
-
 issuer:
   enabled: false
   cluster: false
   preferredChain: "ISRG Root X1"
-
 certificate:
   privateKey:
     algorithm: RSA
     size: 3072
+image:
+  repository: playgroundcluster.azurecr.io/spring-financial-group/acme-dev
+  tag: 0.0.4
