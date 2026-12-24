@@ -12,7 +12,6 @@ spec:
     # Name of a secret used to store the ACME account private key
     privateKeySecretRef:
       name: letsencrypt-prod
-    preferredChain: "{{ .Values.issuer.preferredChain }}"
     solvers:
     - selector:
         dnsZones:
